@@ -1,42 +1,24 @@
 package ru.netology.springHibernateTask.repository;
 
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
-import jakarta.transaction.Transactional;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 import ru.netology.springHibernateTask.model.Customer;
-import ru.netology.springHibernateTask.model.Order;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
-public class CustomerRepository {
+public interface CustomerRepository extends JpaRepository<Customer, Long> {
+    List<Customer> findByCityOfLiving(String cityOfLiving);
 
-    @PersistenceContext
-    private EntityManager entityManager;
+    List<Customer> findByAgeLessThanOrderByAgeAsc(int age);
 
-    @Transactional
-    public void saveCustomer(Customer customer) {
-        entityManager.persist(customer);
-    }
+    Optional<Customer> findByNameAndSurname(String name, String surname);
 
-    @Transactional
-    public void saveOrder(Order order) {
-        entityManager.persist(order);
-    }
+    List<Customer> findByAgeGreaterThanOrderByAgeDesc(int age);
 
-    public List<Object[]> getProductNamesByCustomerNameAndSurname(String name, String surname) {
-        return entityManager.createQuery(
-                        "SELECT o.productName, o.amount FROM Order o WHERE o.customer.name = :name AND o.customer.surname = :surname", Object[].class)
-                .setParameter("name", name)
-                .setParameter("surname", surname)
-                .getResultList();
-    }
-
-    public List<Customer> getCustomersOlderThan(int age) {
-        return entityManager.createQuery(
-                        "SELECT c FROM Customer c WHERE c.age > :age ORDER BY c.age DESC", Customer.class)
-                .setParameter("age", age)
-                .getResultList();
-    }
+    @Query("SELECT o.productName, o.amount FROM Order o WHERE o.customer.name = :name AND o.customer.surname = :surname")
+    List<Object[]> findOrderDetailsByCustomerNameAndSurname(@Param("name") String name, @Param("surname") String surname);
 }

@@ -6,45 +6,63 @@ import org.springframework.stereotype.Component;
 import ru.netology.springHibernateTask.model.Customer;
 import ru.netology.springHibernateTask.model.Order;
 import ru.netology.springHibernateTask.repository.CustomerRepository;
+import ru.netology.springHibernateTask.repository.OrderRepository;
 
 import java.time.LocalDate;
-import java.util.Arrays;
 
 @Component
 public class DataLoader implements CommandLineRunner {
 
     private final CustomerRepository customerRepository;
+    private final OrderRepository orderRepository;
 
-    public DataLoader(CustomerRepository customerRepository) {
+    public DataLoader(CustomerRepository customerRepository, OrderRepository orderRepository) {
         this.customerRepository = customerRepository;
+        this.orderRepository = orderRepository;
     }
 
     @Override
     @Transactional
     public void run(String... args) throws Exception {
+        customerRepository.deleteAll();
+        orderRepository.deleteAll();
+
         Customer customer1 = Customer.builder()
                 .name("Alexey")
                 .surname("Smirnov")
                 .age(30)
                 .phoneNumber("9001234567")
+                .cityOfLiving("Moscow")
                 .build();
-        customerRepository.saveCustomer(customer1);
+        customerRepository.save(customer1);
 
         Customer customer2 = Customer.builder()
                 .name("Maria")
                 .surname("Ivanova")
                 .age(25)
                 .phoneNumber("9017654321")
+                .cityOfLiving("St. Petersburg")
                 .build();
-        customerRepository.saveCustomer(customer2);
+        customerRepository.save(customer2);
 
         Customer customer3 = Customer.builder()
                 .name("Ivan")
                 .surname("Petrov")
                 .age(40)
                 .phoneNumber("9021112233")
+                .cityOfLiving("Moscow")
                 .build();
-        customerRepository.saveCustomer(customer3);
+        customerRepository.save(customer3);
+
+        Customer customer4 = Customer.builder()
+                .name("Olga")
+                .surname("Sidorova")
+                .age(22)
+                .phoneNumber("9034445566")
+                .cityOfLiving("Kazan")
+                .build();
+        customerRepository.save(customer4);
+
 
         Order order1 = Order.builder()
                 .date(LocalDate.of(2023, 1, 15))
@@ -52,7 +70,7 @@ public class DataLoader implements CommandLineRunner {
                 .amount(1)
                 .customer(customer1)
                 .build();
-        customerRepository.saveOrder(order1);
+        orderRepository.save(order1);
 
         Order order2 = Order.builder()
                 .date(LocalDate.of(2023, 2, 20))
@@ -60,7 +78,7 @@ public class DataLoader implements CommandLineRunner {
                 .amount(2)
                 .customer(customer1)
                 .build();
-        customerRepository.saveOrder(order2);
+        orderRepository.save(order2);
 
         Order order3 = Order.builder()
                 .date(LocalDate.of(2023, 3, 10))
@@ -68,7 +86,7 @@ public class DataLoader implements CommandLineRunner {
                 .amount(1)
                 .customer(customer2)
                 .build();
-        customerRepository.saveOrder(order3);
+        orderRepository.save(order3);
 
         Order order4 = Order.builder()
                 .date(LocalDate.of(2023, 4, 5))
@@ -76,8 +94,8 @@ public class DataLoader implements CommandLineRunner {
                 .amount(1)
                 .customer(customer3)
                 .build();
-        customerRepository.saveOrder(order4);
+        orderRepository.save(order4);
 
-        System.out.println("Test data loaded for Hibernate DAO task.");
+        System.out.println("Test data loaded for JPA Repository task.");
     }
 }

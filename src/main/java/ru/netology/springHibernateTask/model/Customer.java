@@ -1,14 +1,12 @@
 package ru.netology.springHibernateTask.model;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.util.List;
 
-@Data
+@Getter
+@Setter
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
@@ -30,6 +28,9 @@ public class Customer {
 
     @Column(name = "phone_number")
     private String phoneNumber;
+
+    @Column(name = "city_of_living")
+    private String cityOfLiving;
 
     @OneToMany(mappedBy = "customer", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Order> orders;

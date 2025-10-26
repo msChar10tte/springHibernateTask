@@ -9,9 +9,9 @@
         <relativePath/>
     </parent>
     <groupId>ru.netology</groupId>
-    <artifactId>migration-hibernate-task</artifactId>
+    <artifactId>hibernate-task</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>migration-hibernate-task</name>
+    <name>hibernate-task</name>
     <description>Migration with Hibernate Task</description>
     <properties>
         <java.version>17</java.version>

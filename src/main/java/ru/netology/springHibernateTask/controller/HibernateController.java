@@ -7,8 +7,8 @@ import org.springframework.web.bind.annotation.RestController;
 import ru.netology.springHibernateTask.model.Customer;
 import ru.netology.springHibernateTask.repository.CustomerRepository;
 
-
 import java.util.List;
+
 
 @RestController
 @RequestMapping("/hibernate")
@@ -22,11 +22,11 @@ public class HibernateController {
 
     @GetMapping("/products-by-customer")
     public List<Object[]> getProductsByCustomer(@RequestParam String name, @RequestParam String surname) {
-        return customerRepository.getProductNamesByCustomerNameAndSurname(name, surname);
+        return customerRepository.findOrderDetailsByCustomerNameAndSurname(name, surname);
     }
 
     @GetMapping("/customers-older-than")
     public List<Customer> getCustomersOlderThan(@RequestParam int age) {
-        return customerRepository.getCustomersOlderThan(age);
+        return customerRepository.findByAgeGreaterThanOrderByAgeDesc(age);
     }
 }
