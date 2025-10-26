@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Optional;
 
 @RestController
-@RequestMapping("/jpa/customers")
+@RequestMapping("/jpa-query/customers")
 public class CustomerController {
 
     private final CustomerRepository customerRepository;
@@ -46,7 +46,6 @@ public class CustomerController {
                     customer.setAge(customerDetails.getAge());
                     customer.setPhoneNumber(customerDetails.getPhoneNumber());
                     customer.setCityOfLiving(customerDetails.getCityOfLiving());
-                    // Заказы обновлять здесь не будем, это сложнее и требует отдельной логики
                     Customer updatedCustomer = customerRepository.save(customer);
                     return ResponseEntity.ok(updatedCustomer);
                 })
@@ -65,24 +64,24 @@ public class CustomerController {
 
     @GetMapping("/by-city")
     public List<Customer> getCustomersByCity(@RequestParam String city) {
-        return customerRepository.findByCityOfLiving(city);
+        return customerRepository.getCustomersByCityOfLiving(city);
     }
 
     @GetMapping("/younger-than")
     public List<Customer> getCustomersYoungerThan(@RequestParam int age) {
-        return customerRepository.findByAgeLessThanOrderByAgeAsc(age);
+        return customerRepository.getCustomersYoungerThan(age);
     }
 
     @GetMapping("/by-name-surname")
     public ResponseEntity<Customer> getCustomerByNameAndSurname(@RequestParam String name, @RequestParam String surname) {
-        Optional<Customer> customer = customerRepository.findByNameAndSurname(name, surname);
+        Optional<Customer> customer = customerRepository.getCustomerByNameAndSurname(name, surname);
         return customer.map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @GetMapping("/older-than")
     public List<Customer> getCustomersOlderThan(@RequestParam int age) {
-        return customerRepository.findByAgeGreaterThanOrderByAgeDesc(age);
+        return customerRepository.getCustomersOlderThan(age);
     }
 
     @GetMapping("/products-by-customer")

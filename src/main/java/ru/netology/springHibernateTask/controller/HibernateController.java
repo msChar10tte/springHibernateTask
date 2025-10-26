@@ -9,9 +9,8 @@ import ru.netology.springHibernateTask.repository.CustomerRepository;
 
 import java.util.List;
 
-
 @RestController
-@RequestMapping("/hibernate")
+@RequestMapping("/hibernate-query")
 public class HibernateController {
 
     private final CustomerRepository customerRepository;
@@ -27,6 +26,6 @@ public class HibernateController {
 
     @GetMapping("/customers-older-than")
     public List<Customer> getCustomersOlderThan(@RequestParam int age) {
-        return customerRepository.findByAgeGreaterThanOrderByAgeDesc(age);
+        return customerRepository.getCustomersOlderThan(age);
     }
 }
