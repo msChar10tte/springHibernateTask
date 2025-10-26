@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="005-create-persons-table" author="your_name">
+        <createTable tableName="PERSONS">
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="surname" type="VARCHAR(255)">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="age" type="INT">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="phone_number" type="VARCHAR(255)"/>
+            <column name="city_of_living" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="006-insert-initial-persons-data" author="your_name">
+        <insert tableName="PERSONS">
+            <column name="name" value="John"/>
+            <column name="surname" value="Doe"/>
+            <column name="age" valueNumeric="25"/>
+            <column name="phone_number" value="1112223344"/>
+            <column name="city_of_living" value="New York"/>
+        </insert>
+        <insert tableName="PERSONS">
+            <column name="name" value="Jane"/>
+            <column name="surname" value="Smith"/>
+            <column name="age" valueNumeric="30"/>
+            <column name="phone_number" value="5556667788"/>
+            <column name="city_of_living" value="Los Angeles"/>
+        </insert>
+        <insert tableName="PERSONS">
+            <column name="name" value="Alexey"/>
+            <column name="surname" value="Smirnov"/>
+            <column name="age" valueNumeric="30"/>
+            <column name="phone_number" value="9001234567"/>
+            <column name="city_of_living" value="Moscow"/>
+        </insert>
+        <insert tableName="PERSONS">
+            <column name="name" value="Maria"/>
+            <column name="surname" value="Ivanova"/>
+            <column name="age" valueNumeric="25"/>
+            <column name="phone_number" value="9017654321"/>
+            <column name="city_of_living" value="St. Petersburg"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>

@@ -9,5 +9,6 @@
     <include file="db/changelog/changes/002-create-orders-table.xml"/>
     <include file="db/changelog/changes/003-insert-initial-data.xml"/>
     <include file="db/changelog/changes/004-add-city-of-living-to-customers.xml"/>
+    <include file="db/changelog/changes/005-create-persons-table.xml"/>
 
 </databaseChangeLog>
