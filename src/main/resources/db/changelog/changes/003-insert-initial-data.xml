@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="003-insert-initial-data" author="your_name">
+        <insert tableName="CUSTOMERS">
+            <column name="name" value="Alexey"/>
+            <column name="surname" value="Smirnov"/>
+            <column name="age" valueNumeric="30"/>
+            <column name="phone_number" value="9001234567"/>
+        </insert>
+        <insert tableName="CUSTOMERS">
+            <column name="name" value="Maria"/>
+            <column name="surname" value="Ivanova"/>
+            <column name="age" valueNumeric="25"/>
+            <column name="phone_number" value="9017654321"/>
+        </insert>
+        <insert tableName="CUSTOMERS">
+            <column name="name" value="Ivan"/>
+            <column name="surname" value="Petrov"/>
+            <column name="age" valueNumeric="40"/>
+            <column name="phone_number" value="9021112233"/>
+        </insert>
+        <insert tableName="ORDERS">
+            <column name="date" valueDate="2023-01-15"/>
+            <column name="customer_id" valueNumeric="1"/>
+            <column name="product_name" value="Laptop"/>
+            <column name="amount" valueNumeric="1"/>
+        </insert>
+        <insert tableName="ORDERS">
+            <column name="date" valueDate="2023-02-20"/>
+            <column name="customer_id" valueNumeric="1"/>
+            <column name="product_name" value="Mouse"/>
+            <column name="amount" valueNumeric="2"/>
+        </insert>
+        <insert tableName="ORDERS">
+            <column name="date" valueDate="2023-03-10"/>
+            <column name="customer_id" valueNumeric="2"/>
+            <column name="product_name" value="Keyboard"/>
+            <column name="amount" valueNumeric="1"/>
+        </insert>
+        <insert tableName="ORDERS">
+            <column name="date" valueDate="2023-04-05"/>
+            <column name="customer_id" valueNumeric="3"/>
+            <column name="product_name" value="Monitor"/>
+            <column name="amount" valueNumeric="1"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>
